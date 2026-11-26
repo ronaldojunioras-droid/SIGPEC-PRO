@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#183b2b">
+  <meta name="description" content="SIGPEC - Gestão pecuária de cria">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <title>SIGPEC | Gestão Pecuária</title>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="brandmark">S</div><div><strong>SIGPEC</strong><small>Gestão Pecuária</small></div></div>
+  <span id="connection" class="connection">Verificando conexão…</span>
+</header>
+<main class="container">
+  <section class="welcome">
+    <div><p class="eyebrow">SISTEMA DE GESTÃO DE CRIA</p><h1>Controle do rebanho</h1><p class="muted">Registre matrizes, partos e movimentações. Os dados ficam salvos neste aparelho, inclusive offline.</p></div>
+    <div class="today" id="today"></div>
+  </section>
+
+  <section class="stats">
+    <article class="stat"><span>Matrizes cadastradas</span><b id="countMothers">0</b></article>
+    <article class="stat"><span>Nascimentos registrados</span><b id="countBirths">0</b></article>
+    <article class="stat"><span>Animais na cria</span><b id="countCria">0</b></article>
+  </section>
+
+  <nav class="tabs" aria-label="Módulos">
+    <button class="tab active" data-tab="matrizes">Matrizes</button>
+    <button class="tab" data-tab="nascimentos">Nascimentos</button>
+    <button class="tab" data-tab="historico">Histórico da matriz</button>
+    <button class="tab" data-tab="animais">Animais e status</button>
+  </nav>
+
+  <section id="matrizes" class="panel active">
+    <div class="panelhead"><div><h2>Cadastro de matrizes</h2><p class="muted">Número e apelido são mantidos como identificadores de consulta.</p></div></div>
+    <form id="motherForm" class="formgrid">
+      <label>Número da matriz<input name="number" required placeholder="Ex.: 374"></label>
+      <label>Apelido (opcional)<input name="nickname" placeholder="Ex.: Mascarada"></label>
+      <label>Rebanho / lote<input name="herd" placeholder="Ex.: Rebanho Zero Três"></label>
+      <button class="primary" type="submit">Salvar matriz</button>
+    </form>
+    <div class="toolbar"><input id="motherSearch" placeholder="Pesquisar por número ou apelido"><span id="motherTotal" class="muted"></span></div>
+    <div class="tablewrap"><table><thead><tr><th>Matriz</th><th>Apelido</th><th>Rebanho</th><th></th></tr></thead><tbody id="motherRows"></tbody></table></div>
+  </section>
+
+  <section id="nascimentos" class="panel">
+    <div class="panelhead"><div><h2>Registro de nascimento</h2><p class="muted">Cada parto é um evento independente. Nunca sobrescreve partos anteriores da mesma matriz.</p></div></div>
+    <form id="birthForm" class="formgrid">
+      <label>Matriz (número ou apelido)<input name="mother" required list="motherOptions" placeholder="Ex.: 374"></label>
+      <datalist id="motherOptions"></datalist>
+      <label>Data do nascimento<input name="date" type="date" required></label>
+      <label>Identificação do bezerro<input name="calf" placeholder="Número / identificação"></label>
+      <label>Sexo<select name="sex" required><option value="">Selecione</option><option value="Macho">Macho</option><option value="Fêmea">Fêmea</option></select></label>
+      <label>Rebanho / lote<input name="herd" placeholder="Ex.: Rebanho Kappa"></label>
+      <label>Observações<input name="notes" placeholder="Apelido, ferro, fogo, código complementar…"></label>
+      <button class="primary" type="submit">Registrar nascimento</button>
+    </form>
+    <div class="toolbar"><input id="birthSearch" placeholder="Pesquisar matriz, bezerro ou lote"><span id="birthTotal" class="muted"></span></div>
+    <div class="tablewrap"><table><thead><tr><th>Data</th><th>Matriz</th><th>Bezerro</th><th>Sexo</th><th>Rebanho</th><th></th></tr></thead><tbody id="birthRows"></tbody></table></div>
+  </section>
+
+  <section id="historico" class="panel">
+    <div class="panelhead"><div><h2>Histórico reprodutivo</h2><p class="muted">Consulte todos os partos de uma matriz, mesmo quando os bezerros já saíram da cria.</p></div></div>
+    <div class="formgrid historysearch"><label>Pesquisar matriz<input id="historySearch" list="motherOptions" placeholder="Número ou apelido"></label><button id="searchHistory" class="primary" type="button">Consultar histórico</button></div>
+    <div id="historyResult" class="historyresult muted">Informe uma matriz para visualizar seu histórico.</div>
+  </section>
+
+  <section id="animais" class="panel">
+    <div class="panelhead"><div><h2>Animais e movimentações</h2><p class="muted">Alterar o status atual não apaga o registro de nascimento nem o histórico da matriz.</p></div></div>
+    <div class="toolbar"><input id="animalSearch" placeholder="Pesquisar identificação, matriz ou status"><span id="animalTotal" class="muted"></span></div>
+    <div class="tablewrap"><table><thead><tr><th>Bezerro</th><th>Matriz</th><th>Nascimento</th><th>Sexo</th><th>Status atual</th></tr></thead><tbody id="animalRows"></tbody></table></div>
+  </section>
+
+  <section class="backup">
+    <div><strong>Segurança dos dados</strong><p class="muted">Faça cópias de segurança regularmente. Nesta versão inicial, os dados ficam armazenados somente neste aparelho.</p></div>
+    <div class="backupactions"><button id="exportData" class="secondary">Exportar backup</button><label class="secondary filelabel">Importar backup<input id="importData" type="file" accept="application/json" hidden></label></div>
+  </section>
+  <footer> SIGPEC • Versão inicial de testes • Não substitui ainda uma base sincronizada entre aparelhos.</footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
