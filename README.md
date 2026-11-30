@@ -1,40 +1,41 @@
-# SIGPEC-PRO — MVP inicial
+# SIGPEC-PRO — Gestão Pecuária
 
-Primeira estrutura funcional do SIGPEC para gestão de cria.
+Aplicativo PWA para gestão de matrizes, nascimentos e acompanhamento individual do rebanho bovino de corte.
 
-## O que já existe nesta versão
+## Funcionalidades disponíveis nesta versão
 - Cadastro de matrizes com número, apelido e rebanho/lote.
-- Registro de nascimentos ligado à matriz.
-- Histórico de partos por matriz, preservando partos repetidos em anos diferentes.
-- Cálculo simples do intervalo entre partos quando há mais de um parto.
-- Status individual do bezerro: na cria, recria, engorda, comercializado, óbito ou transferido.
-- Armazenamento local no aparelho com IndexedDB.
-- Cache dos arquivos do aplicativo para abertura offline depois do primeiro acesso.
-- Exportação e importação de backup JSON.
+- Registro de nascimentos vinculados à matriz e preservação do histórico reprodutivo.
+- Sugestão de identificação: número integral da matriz + dois últimos dígitos do ano (ex.: matriz 100 em 2026 = 10026; matriz 2935 = 293526).
+- Identificação de partos gemelares com sufixos -1 e -2.
+- Cálculo automático da idade e classificação etária: bezerros até 8 meses completos; recria de 9 a 18 meses completos; engorda acima de 18 meses.
+- Painel de categorias com contagem por sexo e filtros por categoria/sexo.
+- Ficha individual do animal, status/fase produtiva e histórico de movimentações.
+- Registro de pesagens, variação de peso e GMD entre pesagens consecutivas.
+- Armazenamento local IndexedDB, funcionamento offline após carregamento e backup JSON.
+
+## Regras de dados
+- Categoria etária é calculada pela data de nascimento; fase/status produtivo é alterado pelo manejo e mantido separadamente.
+- Comercialização, óbito ou transferência retiram o animal do estoque ativo, mas preservam seu nascimento e histórico.
+- O histórico dos partos permanece vinculado à matriz.
+- A identificação automática é uma sugestão; confira a identificação física do animal antes de confirmar o registro.
 
 ## Limitações importantes
-- Esta versão salva os dados somente no aparelho em que foram lançados.
-- Ainda não existe login, perfis de colaboradores ou sincronização entre aparelhos.
-- Para compartilhar dados entre vários celulares, será necessário implementar uma API e banco de dados central, com fila de sincronização offline e tratamento de conflitos.
-- Não usar esta versão como banco oficial único sem fazer backups e validar os dados.
+- Os dados permanecem somente no aparelho em que foram lançados; ainda não há login, perfis ou sincronização entre dispositivos.
+- O sistema não substitui a conferência dos brincos/identificações físicas.
+- Faça backup JSON antes de atualizações, importações ou troca de aparelho.
+- A importação preserva IDs do backup; registros com IDs coincidentes podem ser atualizados.
 
 ## Como testar
-1. Hospede os arquivos em um endereço HTTPS (por exemplo, GitHub Pages).
-2. Abra o endereço no celular.
-3. Use a opção do navegador "Adicionar à tela inicial" ou "Instalar aplicativo".
-4. Abra uma vez com internet; depois teste o modo avião.
-5. Faça um backup em JSON após inserir dados de teste.
-
-## Próxima etapa de desenvolvimento
-1. Validar o MVP com dados reais e importar a base histórica revisada.
-2. Criar autenticação e usuários/colaboradores.
-3. Criar banco central e sincronização bidirecional.
-4. Criar permissões e trilha de auditoria para alterações e movimentações.
+1. Faça backup dos dados existentes antes de atualizar.
+2. Abra o endereço HTTPS do aplicativo e aguarde a atualização do PWA.
+3. Teste cadastros de matriz, nascimento simples e gemelar, filtros e ficha individual.
+4. Registre ao menos duas pesagens em datas diferentes para conferir ganho e GMD.
+5. Exporte um backup e valide se contém matrizes, nascimentos, pesagens e movimentações.
 
 ## Estrutura
 - `index.html`: interface.
 - `styles.css`: aparência responsiva.
-- `app.js`: cadastros, consultas e banco local.
+- `app.js`: regras, consultas e banco local.
 - `sw.js`: cache offline.
 - `manifest.webmanifest`: instalação PWA.
-- `icon.svg`: ícone provisório.
+- `icon.svg`: ícone.
