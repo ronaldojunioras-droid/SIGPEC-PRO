@@ -1,5 +1,5 @@
-const CACHE="sigpec-shell-v1";
-const FILES=["./","./index.html","./styles.css","./app.js","./manifest.webmanifest","./icon.svg"];
-self.addEventListener("install",event=>event.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES))));
-self.addEventListener("activate",event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k))))));
-self.addEventListener("fetch",event=>{if(event.request.method!=="GET")return;event.respondWith(caches.match(event.request).then(cached=>cached||fetch(event.request).then(response=>{const copy=response.clone();caches.open(CACHE).then(c=>c.put(event.request,copy));return response;}).catch(()=>caches.match("./index.html"))));});
+const CACHE="sigpec-shell-v15";
+const FILES=["./","./index.html","./styles.css","./app.js?v=oficial15","./manifest.webmanifest","./icon.svg"];
+self.addEventListener("install",e=>e.waitUntil((async()=>{const c=await caches.open(CACHE);await c.addAll(FILES.map(u=>new Request(new URL(u,self.registration.scope),{cache:"reload"})));await self.skipWaiting()})()));
+self.addEventListener("activate",e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(/^sigpec-shell-v\d+$/.test(k)&&k!==CACHE)await caches.delete(k);await self.clients.claim()})()));
+self.addEventListener("fetch",e=>{if(e.request.method!=="GET"||!e.request.url.startsWith(self.registration.scope))return;e.respondWith((async()=>{const c=await caches.open(CACHE);try{const r=await fetch(e.request,{cache:"no-cache"});if(r.ok){await c.put(e.request,r.clone());return r}if(r.status!==503&&r.status!==502&&r.status!==504)return r;throw Error("Servidor indisponível")}catch(err){const hit=await c.match(e.request);if(hit)return hit;if(e.request.mode==="navigate"){const page=await c.match(new URL("index.html",self.registration.scope));if(page)return page}throw err}})())});
